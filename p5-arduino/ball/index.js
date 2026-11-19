@@ -27,7 +27,9 @@ function draw() {
   let diameter = map(Number(arr[2]), 512, 1023, MIN_DIAMETER, MAX_DIAMETER);
 
   // Draw a circle using our readings
+  background("white");
   circle(x, y, diameter);
+  
 }
 
 // Three helper functions for managing the serial connection.
