@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, maximum-scale=1.0" />
+
+    <title>Tirata's HCDE 439 Physical Computing Page!</title>
+
+    <link href="style.css" rel="stylesheet" type="text/css" />
+  </head>
+
+  <body>
+    <h1>Tirata's Assignment 6!</h1>
+
+    <div class="header">
+      <p>
+        For this assignment, I created an interactive drawing tool
+        using a joystick, an LED, and p5.js. The joystick controls
+        the movement of the brush on the webpage, and a slider
+        on the webpage controls both the brush size and the
+        brightness of the LED. I used WebSerial to communicate
+        between the Arduino and the webpage in both directions.
+      </p>
+    </div>
+
+    <h2>Schematic and Circuit</h2>
+
+    <img src="IMG_5971.jpeg" width="600">
+    <img src="IMG_5083.jpeg" width="600">
+
+    <p>
+      The joystick is connected to 5V and GND on the Arduino.
+      VRx and VRy are connected to A0 and A1 to read movement
+      along the X and Y axes. The SW pin is not connected
+      because I am not using the joystick's push button.
+      The LED is connected to PWM pin 9 through a 220 Ohm
+      resistor to control its brightness and limit the current.
+
+      The red LED is connected to PWM pin 9 to control
+      its brightness. Based on Ohm's law, I calculated
+      a resistance of 150 Ohms for a current of 20mA.
+      I used a 220 Ohm resistor to limit the current
+      to approximately 13.6mA.
+    </p>
+
+    <img src="a6_circuit.jpeg" width="600">
+
+    <p>
+      Both the joystick and the LED are powered by the Arduino
+      through USB, so no external power supply is needed.
+      All components share a common GND.
+    </p>
+
+
+    <h2>Arduino Code</h2>
+
+    <pre><code>
+// initialize serial and led
+void setup() {
+  // start serial at 9600 baud
+  Serial.begin(9600);
+  // set pin 9 as output
+  pinMode(9, OUTPUT);
+}
+
+// repeat continuously
+void loop() {
+  // read and send the x value
+  Serial.print(analogRead(A0));
+  // separate the two readings
+  Serial.print(",");
+  // read and send the y value with a newline
+  Serial.println(analogRead(A1));
+
+  // check for incoming data
+  if (Serial.available() > 0) {
+    // read the brightness value
+    int inByte = Serial.read();
+    // set the led brightness
+    analogWrite(9, inByte);
+  }
+
+  // wait 50 ms between readings
+  delay(50);
+}
+    </code></pre>
+
+    <p>
+      The Arduino reads the X and Y values from pins A0
+      and A1 and sends them as comma-separated values,
+      followed by a newline. I used a 50 ms delay between
+      readings. When the Arduino receives a brightness
+      value from the webpage, analogWrite() updates
+      the LED brightness through pin 9.
+    </p>
+
+    <h2>p5.js Code</h2>
+
+    <p>
+      <a href="a6/index.js">View my p5.js code</a>
+    </p>
+
+   <p>
+      I used a baud rate of 9600 to match the Arduino.
+      The joystick readings range from 0 to 1023 because
+      the Arduino uses a 10-bit ADC. I used readUntil()
+      to read each line of data, split() to separate the
+      X and Y values, and map() to convert them into
+      positions on a 600 by 400 pixel canvas.
+    </p>
+
+    <p>
+      The slider ranges from 0 to 255 to match the
+      Arduino's 8-bit PWM output. I mapped these values
+      to a circle diameter of 2 to 25 pixels so users
+      can draw both thin and thick lines. The same
+      slider value is sent to the Arduino to control
+      the LED brightness.
+    </p>
+
+    <p>
+      I only used background() in setup() and when the
+      Clear button is clicked, so the previous circles
+      remain on the canvas and create a drawing.
+    </p>
+
+    <h2>Interactive Webpage</h2>
+
+    <p>
+      <a href="a6/index.html">Joystick Drawing Tool</a>
+    </p>
+
+    <p>
+      Users can connect the Arduino to the webpage
+      and move the joystick to draw. They can adjust
+      the slider to change the brush size and LED
+      brightness or click Clear to start a new drawing.
+    </p>
+
+    <h2>Circuit Operation</h2>
+
+    <img src="slider.gif" width="600">
+
+    <p>
+  Moving the slider on the webpage changes both the brush
+  size and the LED brightness. As the brush gets larger,
+  the LED gets brighter. The slider sends a value from
+  0 to 255 to the Arduino through WebSerial.
+    </p>
+
+    <img src="joystick.gif" width="600">
+
+    <p>
+  Moving the joystick controls the X and Y positions
+  of the circle on the webpage. The previous circles
+  remain on the canvas, creating a drawing as I move
+  the joystick.
+    </p>
+  </body>
+</html>
