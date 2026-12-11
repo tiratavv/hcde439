@@ -213,8 +213,6 @@
 
 
   <h3>Resistor Selection</h3>
-  <p>
-    <h3>Resistor Selection</h3>
 
 <p>
   I used a 220 Ohm resistor to create a voltage divider with
@@ -228,13 +226,12 @@
   resistance is (5 - 2) / 0.015 = 200 Ohm. I chose a standard
   220 Ohm resistor to limit the current to approximately 13.6mA.
 </p>
-  </p>
 
 
   <h3>Sensor Calibration and Interaction</h3>
 
   <p>
-    The stretch sensor readings are mapped from 30–55 to a
+    The stretch sensor readings are mapped from 25–50 to a
     squeeze level of 0–100%. The constrain() function keeps
     the result within this range. These settings are specific
     to my current controller and may need to be adjusted for
@@ -253,7 +250,7 @@
     <tbody>
       <tr>
         <td>stretchMin / stretchMax</td>
-        <td>30 / 55</td>
+        <td>25 / 50</td>
         <td>Map the usable stretch range</td>
       </tr>
 
@@ -561,6 +558,8 @@ port.write(brightness);
 
   <h3>Developing the Stretch Sensor</h3>
 
+  <img src="knit.jpeg" alt="kntting machine" width="600">
+
   <p>
     I experimented with different combinations of conductive
     yarn and elastic yarn using a knitting machine. I found
@@ -570,7 +569,7 @@ port.write(brightness);
     return to its original shape while still producing a
     detectable electrical change.
   </p>
-
+  
   <p>
     One challenge was that the knitted sensor did not always
     produce a large change in resistance. I tested it with
@@ -579,7 +578,6 @@ port.write(brightness);
     in the readings more noticeable in the game.
   </p>
 
-  
 
 
   <h3>Developing the Physical Controller</h3>
@@ -613,7 +611,7 @@ port.write(brightness);
 
 
   <h3>Developing the Game</h3>
-
+  <img src="game.png" alt="game" width="600">
   <p>
     I first focused on getting the stretch sensor readings
     into p5.js and using them to control the shooting
