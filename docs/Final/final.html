@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Project: Squish!</title>
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    img, video {
+      max-width: 100%;
+      height: auto;
+    }
+
+    pre {
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #aaa;
+      padding: 8px 12px;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Final Project: Squish!</h1>
+  <h2>A Soft, Squeezable Game Controller</h2>
+
+  <img src="final.jpeg" alt="Final Squish game controller" width="600">
+
+
+  <!-- Project Overview -->
+
+  <h2>Project Overview</h2>
+
+  <p>
+    Squish! is a soft, squeezable game controller that offers players
+    a playful alternative to conventional button-based controllers.
+    Inspired by traditional beanbags and stress-relief toys, it
+    responds to touching, squeezing, and releasing through LED
+    feedback and an on-screen shooting game.
+  </p>
+
+  <p>
+    To activate the game, the player holds the conductive fabric
+    on the side of the controller continuously for five seconds.
+    The LED flashes once when the game is activated. The cannon
+    then rotates back and forth automatically. The player squeezes
+    the controller to charge a bullet and releases their grip to
+    shoot. The harder they squeeze, the larger the bullet becomes
+    and the brighter the LED gets. The player earns a point each
+    time a bullet hits a target.
+  </p>
+
+  <p>
+    I wanted to explore how soft materials and textiles could be
+    used as alternatives to conventional game controllers. Instead
+    of pressing buttons, the player interacts with the game by
+    changing the shape of a soft object. I was interested in how
+    the physical properties of a material could become part of
+    the interaction itself.
+  </p>
+
+
+  <h3>Demo Video</h3>
+
+  <video width="600" controls playsinline preload="metadata">
+    <source src="demo.mp4" type="video/mp4">
+  </video>
+
+  <p>
+    <a href="index.html" target="_blank" rel="noopener">
+      Open the interactive game
+    </a>
+    (requires the connected Arduino and a Web Serial-compatible
+    browser such as Chrome).
+  </p>
+
+
+  <!-- Technical Implementation -->
+
+  <h2>Technical Implementation</h2>
+
+  <h3>Bill of Materials</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Material / Component</th>
+        <th>Quantity</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Arduino Uno</td>
+        <td>1</td>
+        <td>Read sensors and control the LED</td>
+      </tr>
+
+      <tr>
+        <td>Breadboard</td>
+        <td>1</td>
+        <td>Connect circuit components</td>
+      </tr>
+
+      <tr>
+        <td>220 Ohm; resistor</td>
+        <td>2</td>
+        <td>Stretch sensor voltage divider and LED current limiting</td>
+      </tr>
+
+      <tr>
+        <td>1 M Ohm; resistor</td>
+        <td>1</td>
+        <td>Capacitive touch sensing</td>
+      </tr>
+
+      <tr>
+        <td>LED</td>
+        <td>1</td>
+        <td>Physical feedback</td>
+      </tr>
+
+      <tr>
+        <td>Jumper wires / alligator clips</td>
+        <td>As needed</td>
+        <td>Electrical connections</td>
+      </tr>
+
+      <tr>
+        <td>Conductive yarn and elastic yarn</td>
+        <td>As needed</td>
+        <td>Machine-knitted stretch sensor</td>
+      </tr>
+
+      <tr>
+        <td>Conductive fabric</td>
+        <td>1 piece</td>
+        <td>Touch sensor electrode</td>
+      </tr>
+
+      <tr>
+        <td>Copper thread</td>
+        <td>As needed</td>
+        <td>Extend textile sensor connections</td>
+      </tr>
+
+      <tr>
+        <td>Non-conductive fabric and sewing thread</td>
+        <td>As needed</td>
+        <td>Controller body and insulation</td>
+      </tr>
+
+      <tr>
+        <td>Balloon</td>
+        <td>1</td>
+        <td>Convert squeezing into stretching</td>
+      </tr>
+
+      <tr>
+        <td>USB cable and computer</td>
+        <td>1 each</td>
+        <td>Power, serial communication and game display</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Tools: knitting machine, sewing tools, multimeter and Arduino IDE.
+  </p>
+
+
+  <h3>System Overview</h3>
+
+  <p>
+    The project has two inputs (a knitted stretch sensor and a
+    capacitive touch sensor) and two outputs (an LED and an
+    on-screen shooting game). Arduino reads both sensors and
+    sends their values to p5.js through Web Serial. The JavaScript
+    code processes the readings, runs the game and sends a
+    brightness value back to Arduino.
+  </p>
+
+
+  <h3>Circuit Schematics</h3>
+
+  <img src="schematic.jpeg"
+       alt="Circuit schematic showing the two sensors and LED connected to Arduino Uno"
+       width="600">
+
+  <!-- Add a photograph of the actual wiring here. -->
+  <img src="wiring.jpeg"
+       alt="wiring"
+       width="600">
+
+  <p>
+    I used copper thread to extend the connections from the
+    textile sensors to the external circuit. The two ends of
+    the stretch sensor and the touch electrode need separate
+    connections. Keep exposed conductive paths separated so
+    they do not short together when the controller is squeezed.
+    Check continuity with a multimeter before connecting power.
+  </p>
+
+
+  <h3>Resistor Selection</h3>
+  <p>
+    <h3>Resistor Selection</h3>
+
+<p>
+  I used a 220 Ohm resistor to create a voltage divider with
+  the knitted stretch sensor. Since the sensor has a relatively
+  low resistance, this resistor provides a detectable change
+  in voltage while limiting the current. For the capacitive
+  touch sensor, I used a 1M Ohm resistor based on the circuit
+  from Assignment 4. A higher resistance makes changes in
+  capacitance easier to detect. For the LED, assuming a forward
+  voltage of 2V and a target current of 15mA, the required
+  resistance is (5 - 2) / 0.015 = 200 Ohm. I chose a standard
+  220 Ohm resistor to limit the current to approximately 13.6mA.
+</p>
+  </p>
+
+
+  <h3>Sensor Calibration and Interaction</h3>
+
+  <p>
+    The stretch sensor readings are mapped from 30–55 to a
+    squeeze level of 0–100%. The constrain() function keeps
+    the result within this range. These settings are specific
+    to my current controller and may need to be adjusted for
+    a different knitted sensor.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Setting</th>
+        <th>Value</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>stretchMin / stretchMax</td>
+        <td>30 / 55</td>
+        <td>Map the usable stretch range</td>
+      </tr>
+
+      <tr>
+        <td>touchThreshold</td>
+        <td>1000</td>
+        <td>Detect contact with conductive fabric</td>
+      </tr>
+
+      <tr>
+        <td>Activation time</td>
+        <td>5000 ms</td>
+        <td>Continuous touch required to start</td>
+      </tr>
+
+      <tr>
+        <td>Charging threshold</td>
+        <td>10%</td>
+        <td>Start charging above this level</td>
+      </tr>
+
+      <tr>
+        <td>Release threshold</td>
+        <td>8 percentage points</td>
+        <td>Fire when squeeze drops below the recorded peak by this amount</td>
+      </tr>
+
+      <tr>
+        <td>LED brightness</td>
+        <td>0–255</td>
+        <td>PWM output proportional to squeeze</td>
+      </tr>
+
+      <tr>
+        <td>Bullet diameter</td>
+        <td>5–40 base pixels</td>
+        <td>Mapped from peak charge and scaled to the screen</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    To calibrate another controller, observe the readings in
+    the Serial Monitor while the sensor is relaxed and while
+    squeezing it. Adjust stretchMin and stretchMax to match
+    its usable range. Compare touch readings with and without
+    contact and choose a threshold between them. Close the
+    Serial Monitor before connecting the browser.
+  </p>
+
+  <p>
+    The touch sensor is only used to activate the game. During
+    testing, squeezing sometimes caused the touch sensor to
+    return -2, indicating a timeout. Ignoring touch readings
+    after activation allows the player to continue playing
+    without needing to maintain contact with the electrode.
+    The game can be reset using the Restart button.
+  </p>
+
+
+  <h3>Arduino Code</h3>
+
+  <p>
+    The Arduino code combines analog input, capacitive sensing,
+    PWM and serial communication. It reads the two sensors and
+    sends a comma-separated line such as 30,1200 to the browser
+    at 9600 baud. It also receives a brightness byte from the
+    browser and uses analogWrite() to control the LED.
+    Install the CapacitiveSensor library in the Arduino IDE
+    before uploading.
+  </p>
+
+  <pre><code>
+    // include the CapacitiveSensor library
+#include <CapacitiveSensor.h>
+
+// initialize the touch sensor with sending pin 2 and receiving pin 4
+CapacitiveSensor touchSensor = CapacitiveSensor(2, 4);
+
+// assign analog pin A0 to the stretch sensor
+const int stretchPin = A0;
+
+// assign PWM pin 9 to the LED
+const int ledPin = 9;
+
+// run once when the Arduino starts
+void setup() {
+  // initialize serial communication at 9600 baud
+  Serial.begin(9600);
+
+  // set the LED pin as an output
+  pinMode(ledPin, OUTPUT);
+
+  // disable automatic touch sensor recalibration
+  touchSensor.set_CS_AutocaL_Millis(0xFFFFFFFF);
+
+  // set the touch sensor timeout to 50 milliseconds
+  touchSensor.set_CS_Timeout_Millis(50);
+}
+
+// repeat continuously
+void loop() {
+  // read the analog value from the stretch sensor (0-1023)
+  int stretch = analogRead(stretchPin);
+
+  // measure the capacitance using 30 samples
+  long touch = touchSensor.capacitiveSensor(30);
+
+  // send the stretch sensor value to p5.js
+  Serial.print(stretch);
+
+  // separate the two sensor values with a comma
+  Serial.print(",");
+
+  // send the touch sensor value and start a new line
+  Serial.println(touch);
+
+  // check if brightness data is available from p5.js
+  if (Serial.available() > 0) {
+    // read the incoming brightness byte (0-255)
+    int brightness = Serial.read();
+
+    // adjust the LED brightness using PWM
+    analogWrite(ledPin, brightness);
+  }
+
+  // wait 30 milliseconds before the next loop
+  delay(30);
+}
+  </code></pre>
+
+
+  <h3>Web Serial and p5.js Code</h3>
+
+  <p>
+    I used p5.js to draw the game and p5.webserial to communicate
+    with Arduino. The JavaScript code handles sensor mapping,
+    game activation, charging, shooting, collision detection
+    and LED feedback. Keeping the game logic in JavaScript
+    allows me to change the interaction without uploading new
+    Arduino code each time.
+  </p>
+
+
+  <h4>Reading and Mapping Sensor Values</h4>
+
+  <pre><code>
+let str = port.readUntil("\n");
+let values = str.trim().split(",");
+
+// After validating and storing the readings:
+squeeze = constrain(
+  map(stretchValue, stretchMin, stretchMax, 0, 100),
+  0, 100
+);
+  </code></pre>
+
+
+  <h4>Game Activation</h4>
+
+  <p>
+    I used millis() to track how long the touch sensor remains
+    above the threshold. If the player releases the sensor
+    before five seconds, the timer resets. Once the game is
+    activated, the cannon begins rotating and the LED flashes
+    for 300 ms.
+  </p>
+
+
+  <h4>Charging and Shooting</h4>
+
+  <pre><code>
+if (charging) {
+  charge = max(charge, squeeze);
+}
+
+if (charging &amp;&amp; squeeze &lt;= charge - 8) {
+  shoot();
+  charging = false;
+  charge = 0;
+}
+  </code></pre>
+
+  <p>
+    The code records the highest squeeze level during charging.
+    When the reading drops by eight percentage points, it
+    creates a bullet using the recorded charge to determine
+    its size. The player must relax the controller to 10%
+    or below before charging again. The game checks the
+    distance between each bullet and target to detect
+    collisions and update the score.
+  </p>
+
+
+  <h4>LED Feedback</h4>
+
+  <pre><code>
+brightness = round(map(squeeze, 0, 100, 0, 255));
+
+// Send the brightness when it changes.
+port.write(brightness);
+  </code></pre>
+
+  <p>
+    The LED brightness follows the current squeeze level
+    while the bullet size follows the peak charge. This
+    gives the player physical feedback as they squeeze.
+  </p>
+
+
+  <h4>Responsive Game Layout</h4>
+
+  <p>
+    I used windowWidth and windowHeight to make the canvas
+    fill the browser window. The targets, cannon and interface
+    are positioned relative to the canvas dimensions.
+    The game also scales its visual elements to fit different
+    screen sizes.
+  </p>
+
+  <p>
+    <a href="index.js" target="_blank" rel="noopener">
+      View the full JavaScript code
+    </a>
+  </p>
+
+
+  <h3>Game HTML</h3>
+
+  <p>
+    The game HTML loads the p5.js and p5.webserial libraries,
+    followed by my JavaScript file. The CSS removes the
+    default page margins and matches the background color
+    to the canvas.
+  </p>
+
+  <pre><code>
+
+  </code></pre>
+
+
+  <h3>How to Build and Run the Project</h3>
+
+  <ol>
+    <li>
+      Machine-knit a stretchable piece using conductive yarn
+      and elastic yarn. Test resistance across its two
+      electrical contacts.
+    </li>
+
+    <li>
+      Make a soft fabric pouch with the knitted piece at the
+      top. Place an inflated balloon inside so squeezing the
+      sides stretches the knitted section.
+    </li>
+
+    <li>
+      Attach a separate conductive fabric electrode to the
+      side. Extend the sensor connections with conductive
+      thread and keep them electrically isolated.
+    </li>
+
+    <li>
+      Assemble the circuit according to the schematic and
+      wiring table. Connect Arduino to the computer with
+      a USB cable.
+    </li>
+
+    <li>
+      Upload the Arduino code and test both sensor readings.
+      Adjust the JavaScript thresholds if needed.
+    </li>
+
+    <li>
+      Close the Serial Monitor. Open the game page in Chrome
+      using HTTPS or localhost, click Connect Arduino and
+      select the serial port.
+    </li>
+
+    <li>
+      Touch the electrode for five seconds, squeeze to charge
+      and release to shoot.
+    </li>
+  </ol>
+
+
+  <!-- Design Process -->
+
+  <h2>Design Process</h2>
+
+  <h3>Initial Idea</h3>
+
+  <p>
+    I started this project with an interest in combining
+    textiles with physical computing. I had been experimenting
+    with knitted stretch sensors and wanted to explore how
+    they could be used beyond detecting body movements.
+    I was particularly interested in making an object that
+    people could interact with through touch and deformation.
+    Traditional beanbags and stress-relief toys inspired me
+    to make something soft that could be held and squeezed
+    rather than a controller with buttons.
+  </p>
+
+
+  <h3>Developing the Stretch Sensor</h3>
+
+  <p>
+    I experimented with different combinations of conductive
+    yarn and elastic yarn using a knitting machine. I found
+    that the choice of yarn affected both the elasticity of
+    the knitted fabric and the changes in resistance when
+    stretched. I needed the fabric to stretch easily and
+    return to its original shape while still producing a
+    detectable electrical change.
+  </p>
+
+  <p>
+    One challenge was that the knitted sensor did not always
+    produce a large change in resistance. I tested it with
+    a multimeter and the Arduino Serial Monitor. I adjusted
+    the sensor mapping in the code to make smaller changes
+    in the readings more noticeable in the game.
+  </p>
+
+  
+
+
+  <h3>Developing the Physical Controller</h3>
+
+  <p>
+    I wanted the controller to be soft and able to return to
+    its original shape after being squeezed. Since the knitted
+    sensor responds to stretching rather than pressure directly,
+    I placed a balloon inside the controller. When the sides
+    are squeezed, the balloon pushes against the knitted
+    fabric on top, causing it to stretch and change its
+    resistance.
+  </p>
+
+  <p>
+    I added conductive fabric to the side of the controller
+    as a capacitive touch sensor. This allowed me to create
+    two different interactions within the same object:
+    touching to activate the game and squeezing to control
+    the shooting interaction.
+  </p>
+
+  <p>
+    Connecting the soft sensors to the circuit was another
+    challenge. The alligator clips were too bulky to fit
+    comfortably inside the controller, so I used copper
+    thread to extend the connections outside the fabric body.
+  </p>
+
+  
+
+
+  <h3>Developing the Game</h3>
+
+  <p>
+    I first focused on getting the stretch sensor readings
+    into p5.js and using them to control the shooting
+    interaction. I wanted the amount of squeeze to have a
+    visible effect on the game, so I mapped the readings to
+    the size of a bullet. I also added an LED to show the
+    amount of squeeze directly on the physical controller.
+  </p>
+
+  <p>
+    After adding the touch sensor, I noticed that squeezing
+    the controller could interfere with its readings.
+    I decided to use touch only to activate the game instead
+    of requiring continuous contact throughout the game.
+    I also adjusted the release threshold so that the player
+    could shoot without needing to wait for the sensor to
+    return completely to its resting value.
+  </p>
+
+
+
+
+  <h3>Reflection and Future Improvements</h3>
+
+  <p>
+    One of the biggest challenges was accurately detecting
+    different levels of stretch. I learned that even small
+    changes in the knitted fabric could affect the sensor
+    readings. I had to adjust the sensitivity of the code
+    to match the physical properties of the sensor rather
+    than treating the hardware and software as separate
+    parts of the project.
+  </p>
+
+  <p>
+    I also learned that the structure of the controller was
+    just as important as the sensor itself. The balloon helped
+    turn a squeezing motion into a stretching motion, which
+    made it possible to use a knitted stretch sensor in a
+    different way.
+  </p>
+
+  <p>
+    If I continue developing this project, I would like to
+    make the electrical connections more secure and improve
+    the consistency of the sensor readings. I would also
+    like to explore a smaller circuit that could fit inside
+    the controller, making it easier to hold and play with.
+  </p>
+
+
+  <h3>References</h3>
+
+  <p>
+    Libraries:
+    <a href="https://p5js.org/">p5.js</a>,
+    <a href="https://github.com/gohai/p5.webserial">p5.webserial</a>,
+    and CapacitiveSensor for Arduino.
+  </p>
+
+</body>
+</html>
