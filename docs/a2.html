@@ -98,16 +98,34 @@ void loop() {
 
     <h2>Additional Questions</h2>
     <h3>Q1. Voltage Across LEDs Over Time</h3>
+    <p>
+      Previous graph
+    </p>
     <img src="IMG_4797 (2).jpeg" width="600">
+    <p>
+      Revised Graph - AnalogWrite(255)
+    </p>
+    <img src="IMG_6355.jpeg" width="600">
 
     <p>
+      In my previous graph, I incorrectly drew gaps in the waveform 
+      for analogWrite(255). When analogWrite(255) is used, it produces
+      a 100% duty cycle, which means the output pin stays HIGH the 
+      entire time. Therefore, there should be no gaps in the graph, 
+      and it should be a horizontal line at 5V.
+    </p>
+    <p>
+      
       analogWrite(64) produces approximately a 25% duty cycle,
       analogWrite(128) produces a 50% duty cycle, and
       analogWrite(255) produces a 100% duty cycle.
       A higher duty cycle makes the LED appear brighter.
     </p>
 
-    <h3>Q2. If all your LEDs were on simultaneously, what would the total current draw be? Is this above or below the total Arduino current draw limits? If all your LEDs were on, how long would your circuit run if powered by a 1200 mAh battery?</h3>
+    <h3>Q2. If all your LEDs were on simultaneously, what would the total 
+      current draw be? Is this above or below the total Arduino current
+       draw limits? If all your LEDs were on, how long would your circuit 
+       run if powered by a 1200 mAh battery?</h3>
     <p>
       Assuming a 2V forward voltage, each LED draws
       (5 - 2) / 220 = 13.64mA. If all three LEDs are on,
@@ -116,6 +134,27 @@ void loop() {
       resistor, the total external circuit current is
       approximately 41.41mA when the button is pressed.
     </p>
+
+    <h4>Additional Answer (Regrade)</h4>
+<p>
+  In my previous answer, I calculated the total current
+  draw but missed the remaining parts of the question.
+  The total current draw of 41.41mA is below the
+  Arduino Uno microcontroller's absolute maximum
+  total current rating of 200mA.
+</p>
+<p>
+  To estimate the battery life, I divided the battery
+  capacity by the total current draw:
+</p>
+<p>
+  1200mAh / 41.41mA ≈ 29 hours
+</p>
+<p>
+  Therefore, the estimated battery life is approximately
+  29 hours, excluding the current drawn by the Arduino
+  itself.
+</p>
 
     <h3>Q3. Measure and record the actual voltage across one of your LEDs when it's on. How does this compare to the theoretical forward voltage for your LED color?</h3>
     <p>
