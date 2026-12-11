@@ -45,6 +45,27 @@
       the motor to protect the MOSFET from voltage spikes.
       The Arduino and external power supply share a common GND.
     </p>
+    
+    <h4>Additional Answer (Regrade)</h4>
+
+<p>
+  In my previous explanation, I missed the current
+  and voltage analysis. According to the motor's
+  datasheet, the no-load current is 150mA (0.15A)
+  and the stall current is 1.15A. Both are below
+  the MOSFET's maximum drain current rating of 47A
+  under the specified datasheet conditions.
+</p>
+
+<p>
+  When pin 9 is HIGH (5V), the Gate voltage is
+  approximately 5 × 10000 / (10000 + 220) = 4.89V.
+  The Source is at 0V and the Drain is close to 0V,
+  so the voltage across the motor is approximately 5V.
+  When pin 9 is LOW, the Gate is at 0V and the Drain
+  settles to approximately 5V, so the voltage across
+  the motor is approximately 0V.
+</p>
 
     <h2>Code</h2>
 
