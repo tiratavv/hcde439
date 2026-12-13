@@ -5,7 +5,7 @@ let connectBtn;
 let restartBtn;
 
 // sensor settings
-let stretchMin = 30;
+let stretchMin = 25;
 let stretchMax = 50;
 let touchThreshold = 100;
 
